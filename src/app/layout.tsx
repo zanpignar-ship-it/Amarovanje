@@ -7,7 +7,8 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'AM SECURE – videonadzor in alarmni sistemi',
   description: 'Videonadzor in alarmni sistemi za hiše in podjetja. Svetovanje, načrtovanje in montaža kamer – od prvega ogleda do predaje sistema.',
-  robots: { index: false, follow: false }, // predogled za stranko – odstrani ob objavi na pravi domeni
+  metadataBase: new URL('https://am-secure.xyz'),
+  alternates: { canonical: '/' },
   keywords: ['videonadzor', 'alarmni sistemi', 'montaža kamer', 'varnostne kamere', 'tehnično varovanje'],
   openGraph: { title: 'AM SECURE – videonadzor in alarmni sistemi', locale: 'sl_SI', type: 'website' },
 };
@@ -25,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@context': 'https://schema.org',
               '@type': 'LocalBusiness',
               name: 'AM SECURE',
+              url: 'https://am-secure.xyz',
               description: 'Videonadzor in alarmni sistemi – svetovanje in montaža za hiše in podjetja.',
               email: 'am1varovanje@gmail.com',
               address: { '@type': 'PostalAddress', addressCountry: 'SI' },
