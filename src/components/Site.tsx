@@ -90,7 +90,7 @@ export default function Site() {
     const f = new FormData(e.currentTarget);
     const g = (k: string) => String(f.get(k) || '').trim();
     const body = `Ime: ${g('ime')}\nTelefon: ${g('telefon')}\nE-pošta: ${g('email')}\nObjekt: ${g('objekt')}\n\n${g('sporocilo')}`;
-    window.location.href = `mailto:amvarovanje@gmail.com?subject=${encodeURIComponent('Povpraševanje – ogled objekta')}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:am1varovanje@gmail.com?subject=${encodeURIComponent('Povpraševanje – ogled objekta')}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
   const replay = () => { tlRef.current?.restart(); setPlaying(true); };
@@ -446,7 +446,7 @@ export default function Site() {
               </li>
               <li>
                 <span className="mono">Kanal 03 · E-pošta</span>
-                <a className="chan chan-mail glitch" href="mailto:amvarovanje@gmail.com">amvarovanje@gmail.com</a>
+                <a className="chan chan-mail glitch" href="mailto:am1varovanje@gmail.com">am1varovanje@gmail.com</a>
               </li>
             </ul>
             <div className="signal mono" aria-hidden><i /><i /><i /><i /><i /><span>Zveza vzpostavljena</span></div>
@@ -469,7 +469,7 @@ export default function Site() {
             </label>
             <label>Sporočilo<textarea name="sporocilo" rows={4} placeholder="Kraj objekta, kaj želite nadzorovati …" /></label>
             <button className="btn glitch" type="submit" data-magnetic>Pripravi e-sporočilo</button>
-            <p className="cform-note" role="status">{sent ? 'Odprl se je vaš e-poštni program s pripravljenim sporočilom – pošljite ga tam. Če se ni odprl, nas pokličite ali pišite na amvarovanje@gmail.com.' : 'Gumb odpre vaš e-poštni program s pripravljenim sporočilom. Podatke uporabimo samo za odgovor na povpraševanje.'}</p>
+            <p className="cform-note" role="status">{sent ? 'Odprl se je vaš e-poštni program s pripravljenim sporočilom – pošljite ga tam. Če se ni odprl, nas pokličite ali pišite na am1varovanje@gmail.com.' : 'Gumb odpre vaš e-poštni program s pripravljenim sporočilom. Podatke uporabimo samo za odgovor na povpraševanje.'}</p>
           </form>
 
           <footer className="foot mono">

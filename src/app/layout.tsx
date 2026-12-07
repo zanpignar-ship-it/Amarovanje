@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               '@type': 'LocalBusiness',
               name: 'AM SECURE',
               description: 'Videonadzor in alarmni sistemi – svetovanje in montaža za hiše in podjetja.',
-              email: 'amvarovanje@gmail.com',
+              email: 'am1varovanje@gmail.com',
               telephone: ['+38640843554', '+38641648534'],
               address: { '@type': 'PostalAddress', addressCountry: 'SI' },
               knowsAbout: ['videonadzor', 'alarmni sistemi', 'montaža kamer'],

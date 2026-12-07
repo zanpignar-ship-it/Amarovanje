@@ -367,16 +367,16 @@ export function RefSection({ reduced }: P) {
   return (
     <section id="reference" className="sec refs" ref={ref}>
       <div className="sec-copy">
-        <p className="kick mono">Reference</p>
-        <h2>Objekti pod našim nadzorom.</h2>
-        <p className="lead">Izvedene projekte dodajamo. Vsak zaslon čaka na svoj objekt.</p>
+        <p className="kick mono">Izvedeni projekti</p>
+        <h2>Reference</h2>
+        <p className="lead">Prva izvedena objekta. Fotografije in opis dodamo po dogovoru z lastniki.</p>
       </div>
       <ul className="mons">
-        {Array.from({ length: 2 }, (_, i) => (
-          <li key={i} className="mon">
+        {['Stanovanjska hiša 01', 'Stanovanjska hiša 02'].map((n, i) => (
+          <li key={n} className="mon">
             <span className="mono">CAM {'0' + (i + 1)}</span>
-            <b className="mono">Čakam signal</b>
-            <span className="mono mon-s">Referenca sledi</span>
+            <b className="mon-t">{n}</b>
+            <span className="mono mon-s">Fotografija in opis sledita</span>
           </li>
         ))}
       </ul>
