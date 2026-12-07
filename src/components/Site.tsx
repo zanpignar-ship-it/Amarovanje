@@ -434,18 +434,10 @@ export default function Site() {
           <div className="contact-info">
             <p className="kick mono">Kontakt</p>
             <h2>Odprite kanal.</h2>
-            <p className="contact-lead">Pokličite ali pišite. Dogovorimo se za brezplačen ogled objekta in pripravimo predlog postavitve kamer.</p>
+            <p className="contact-lead">Pišite nam. Dogovorimo se za brezplačen ogled objekta in pripravimo predlog postavitve kamer.</p>
             <ul className="channels">
               <li>
-                <span className="mono">Kanal 01 · Anej</span>
-                <a className="chan glitch" href="tel:+38640843554">040 843 554</a>
-              </li>
-              <li>
-                <span className="mono">Kanal 02 · Mitja</span>
-                <a className="chan glitch" href="tel:+38641648534">041 648 534</a>
-              </li>
-              <li>
-                <span className="mono">Kanal 03 · E-pošta</span>
+                <span className="mono">E-pošta</span>
                 <a className="chan chan-mail glitch" href="mailto:am1varovanje@gmail.com">am1varovanje@gmail.com</a>
               </li>
             </ul>
@@ -469,7 +461,7 @@ export default function Site() {
             </label>
             <label>Sporočilo<textarea name="sporocilo" rows={4} placeholder="Kraj objekta, kaj želite nadzorovati …" /></label>
             <button className="btn glitch" type="submit" data-magnetic>Pripravi e-sporočilo</button>
-            <p className="cform-note" role="status">{sent ? 'Odprl se je vaš e-poštni program s pripravljenim sporočilom – pošljite ga tam. Če se ni odprl, nas pokličite ali pišite na am1varovanje@gmail.com.' : 'Gumb odpre vaš e-poštni program s pripravljenim sporočilom. Podatke uporabimo samo za odgovor na povpraševanje.'}</p>
+            <p className="cform-note" role="status">{sent ? 'Odprl se je vaš e-poštni program s pripravljenim sporočilom – pošljite ga tam. Če se ni odprl, pišite na am1varovanje@gmail.com.' : 'Gumb odpre vaš e-poštni program s pripravljenim sporočilom. Podatke uporabimo samo za odgovor na povpraševanje.'}</p>
           </form>
 
           <footer className="foot mono">
