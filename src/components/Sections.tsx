@@ -65,9 +65,9 @@ export function AppSection({ lite, reduced, ready }: P) {
   return (
     <section id="aplikacija" className="sec app" ref={ref}>
       <div className="sec-copy">
-        <p className="kick mono">Aplikacija <b className="dev">V razvoju</b></p>
+        <p className="kick mono">Nadzor na telefonu</p>
         <h2>Ves objekt na enem zaslonu.</h2>
-        <p className="lead">Lastno aplikacijo AM SECURE še razvijamo. Tako bo videti: enaka slika kot v operativnem centru, le da jo nosite s seboj.</p>
+        <p className="lead">Sistem povežemo z aplikacijo na vašem telefonu. V njej gledate kamere v živo ter pregledujete dogodke in posnetke, kjerkoli ste. Prikaz je ilustrativen, videz aplikacije je odvisen od izbrane opreme.</p>
         <ul className="app-tabs">
           {SCREENS.map(([t, d], i) => (
             <li key={t}>

@@ -140,6 +140,8 @@ html[data-view='day'] .terr:not(.is-night) .blind b { color: var(--red); }
 .phone-feed { height: 96px; border: 1px solid rgba(245, 245, 245, 0.15); background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px), #15171A; display: flex; align-items: flex-start; gap: 6px; padding: 8px; font-size: 9px; }
 .notif { align-self: start; display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: center; padding: 10px; background: #24272c; border-left: 3px solid #D90B0B; border-radius: 6px; font-size: 12px; line-height: 1.25; }
 .notif b { display: block; }
+.notif-ic { width: 26px; height: 26px; border-radius: 7px; background: #D90B0B; position: relative; }
+.notif-ic::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; border: 2px solid #fff; }
 .notif span { font-size: 8.5px; color: rgba(245, 245, 245, 0.7); letter-spacing: 0.02em; }
 .ctrl { position: absolute; left: 0; right: 0; bottom: 44px; margin: 0 auto; width: fit-content; display: flex; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--line); z-index: 4; }
 .ctrl button { min-width: 96px; height: 44px; padding: 0 14px; background: none; border: 0; color: var(--fg); cursor: pointer; font: inherit; letter-spacing: inherit; text-transform: inherit; }

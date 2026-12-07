@@ -400,10 +400,10 @@ export default function Site() {
           </ol>
 
           <div className="phone" aria-hidden>
-            <div className="phone-ui mono"><span>AM SECURE</span><span data-clock="time" /></div>
+            <div className="phone-ui mono"><span>Obvestila</span><span data-clock="time" /></div>
             <div className="phone-feed mono"><i />CAM 01 · Vhod</div>
             <div className="notif">
-              <img src={src(markImg)} alt="" />
+              <i className="notif-ic" />
               <div><b>Zaznana oseba pri vhodu</b><span className="mono">CAM 01 · 02:14 · posnetek shranjen</span></div>
             </div>
           </div>

@@ -43,7 +43,7 @@ function drawScreen(c: CanvasRenderingContext2D, screen: number, t: number, sinc
   c.clearRect(0, 0, W, H);
   rr(c, 0, 0, W, H, 56); c.save(); c.clip();
   c.fillStyle = '#0A0A0A'; c.fillRect(0, 0, W, H);
-  c.fillStyle = '#F5F5F5'; c.font = `italic 850 30px ${DISP}`; c.fillText('AM SECURE', 32, 84);
+  c.fillStyle = '#F5F5F5'; c.font = `italic 850 30px ${DISP}`; c.fillText('MOJ OBJEKT', 32, 84);
   c.font = `500 16px ${MONO}`; c.fillStyle = 'rgba(245,245,245,0.65)';
   const d = new Date(); c.textAlign = 'right';
   c.fillText(String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ':' + String(d.getSeconds()).padStart(2, '0'), W - 32, 82);
