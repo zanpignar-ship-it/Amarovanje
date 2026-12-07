@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   title: 'AM SECURE – videonadzor in alarmni sistemi',
   description: 'Videonadzor in alarmni sistemi za hiše in podjetja. Svetovanje, načrtovanje in montaža kamer – od prvega ogleda do predaje sistema.',
   metadataBase: new URL('https://am-secure.xyz'),
-  alternates: { canonical: '/' },
   keywords: ['videonadzor', 'alarmni sistemi', 'montaža kamer', 'varnostne kamere', 'tehnično varovanje'],
   openGraph: { title: 'AM SECURE – videonadzor in alarmni sistemi', locale: 'sl_SI', type: 'website' },
 };
