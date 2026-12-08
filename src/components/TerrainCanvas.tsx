@@ -2,6 +2,7 @@
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
+import AdaptiveDpr from './AdaptiveDpr';
 import { sim, CAMS, PLOT, HOUSE, coverage, walkPos, activeCam } from '@/lib/sim';
 
 const S = 50; // px na meter v teksturi pokritosti
@@ -36,6 +37,7 @@ function Scene({ lite, hud }: { lite: boolean; hud: HTMLElement | null }) {
   const man = useRef<THREE.Group>(null!);
   const last = useRef('');
   const prevAct = useRef(-1);
+  const lastLb = useRef<string[]>([]);
   const v = useMemo(() => new THREE.Vector3(), []);
   const t = useRef(0);
   const base = useRef(40);
@@ -118,8 +120,12 @@ function Scene({ lite, hud }: { lite: boolean; hud: HTMLElement | null }) {
       const lb = els.labels[i];
       if (lb) {
         const [px, py] = project(cam.pos[0], cam.pos[1] + 0.55, cam.pos[2]);
-        lb.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;
-        lb.style.opacity = String(m[i]);
+        const key = `${px.toFixed(1)},${py.toFixed(1)},${m[i].toFixed(2)}`;
+        if (lastLb.current[i] !== key) {
+          lastLb.current[i] = key;
+          lb.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;
+          lb.style.opacity = m[i].toFixed(2);
+        }
         lb.classList.toggle('act', act === i);
       }
       const ch = els.chips[i];
@@ -144,7 +150,10 @@ function Scene({ lite, hud }: { lite: boolean; hud: HTMLElement | null }) {
         els.box.classList.toggle('alarm', sim.alarm > 0.5);
         if (els.conf) els.conf.textContent = String(Math.round(88 + 9 * clamp((sim.walk - 0.05) / 0.12)));
         if (els.act) els.act.textContent = `${CAMS[act].id} · ${CAMS[act].name}`;
-      } else if (els.act) els.act.textContent = shown ? '—' : 'pripravljenost';
+      } else {
+        els.box.classList.remove('alarm');
+        if (els.act) els.act.textContent = shown ? '—' : 'pripravljenost';
+      }
     }
 
     // tekstura pokritosti + števec (samo ob spremembi)
@@ -294,12 +303,13 @@ export default function TerrainCanvas({ lite, run, still, hud }: { lite: boolean
   return (
     <Canvas
       orthographic
-      dpr={lite ? [1, 1.5] : [1, 2]}
+      dpr={[1, 1.5]}
       gl={{ antialias: !lite, alpha: true, powerPreference: 'high-performance' }}
       camera={{ position: [12, 10.5, 12], near: 0.1, far: 100, zoom: 40 }}
-      frameloop={still ? 'demand' : run ? 'always' : 'never'}
+      frameloop={still || !run ? 'demand' : 'always'}
       aria-hidden
     >
+      <AdaptiveDpr />
       <Scene lite={lite} hud={hud} />
     </Canvas>
   );

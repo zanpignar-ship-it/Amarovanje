@@ -1,6 +1,7 @@
 'use client';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { useMemo, useRef } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
+import AdaptiveDpr from './AdaptiveDpr';
+import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 
 const MONO = '"JetBrains Mono Variable", monospace';
@@ -89,14 +90,23 @@ function drawScreen(c: CanvasRenderingContext2D, screen: number, t: number, sinc
   c.restore();
 }
 
-function Phone({ screen, lite }: { screen: number; lite: boolean }) {
-  const g = useRef<THREE.Group>(null!);
-  const t = useRef(0), since = useRef(0), prev = useRef(screen), n = useRef(0);
+function Phone({ screen, lite, run }: { screen: number; lite: boolean; run: boolean }) {
+  const invalidate = useThree((st) => st.invalidate);
   const { tex, ctx } = useMemo(() => {
     const cv = document.createElement('canvas'); cv.width = 512; cv.height = 1112;
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     return { tex, ctx: cv.getContext('2d')! };
   }, []);
+  // telefon miruje, zato se izriše samo, ko se spremeni slika na zaslonu (15-krat na sekundo)
+  useEffect(() => {
+    const t0 = performance.now();
+    const draw = () => { const t = performance.now() / 1000; drawScreen(ctx, screen, t, (performance.now() - t0) / 1000); tex.needsUpdate = true; invalidate(); };
+    draw();
+    document.fonts?.ready.then(draw);
+    if (!run) return;
+    const id = setInterval(draw, 66);
+    return () => clearInterval(id);
+  }, [screen, run, ctx, tex, invalidate]);
   const body = useMemo(() => {
     const w = 1.56, h = 3.3, r = 0.24, s = new THREE.Shape();
     s.moveTo(-w / 2 + r, -h / 2); s.lineTo(w / 2 - r, -h / 2); s.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + r);
@@ -104,14 +114,8 @@ function Phone({ screen, lite }: { screen: number; lite: boolean }) {
     s.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - r); s.lineTo(-w / 2, -h / 2 + r); s.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + r, -h / 2);
     return new THREE.ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 3, curveSegments: lite ? 6 : 12 });
   }, [lite]);
-  useFrame((_, dt) => {
-    const d = Math.min(dt, 0.05);
-    t.current += d; since.current += d;
-    if (prev.current !== screen) { prev.current = screen; since.current = 0; }
-    if (!lite || n.current++ % 2 === 0) { drawScreen(ctx, screen, t.current, since.current); tex.needsUpdate = true; }
-  });
   return (
-    <group ref={g}>
+    <group>
       <mesh geometry={body} position={[0, 0, -0.08]}>
         <meshStandardMaterial color="#1a1c20" roughness={0.35} metalness={0.6} />
       </mesh>
@@ -125,11 +129,11 @@ function Phone({ screen, lite }: { screen: number; lite: boolean }) {
 
 export function PhoneCanvas({ lite, run, still, screen }: { lite: boolean; run: boolean; still: boolean; screen: number }) {
   return (
-    <Canvas dpr={lite ? [1, 1.5] : [1, 2]} gl={{ antialias: true, alpha: true }} camera={{ fov: 30, position: [0, 0, 7] }} frameloop={still ? 'demand' : run ? 'always' : 'never'} aria-hidden>
+    <Canvas dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }} camera={{ fov: 30, position: [0, 0, 7] }} frameloop="demand" aria-hidden>
       <ambientLight intensity={0.7} />
       <directionalLight position={[-3, 4, 5]} intensity={2.4} />
       <pointLight position={[3, -2, 2]} intensity={14} color="#D90B0B" />
-      <Phone screen={screen} lite={lite} />
+      <Phone screen={screen} lite={lite} run={run && !still} />
     </Canvas>
   );
 }
@@ -189,9 +193,10 @@ function Objects({ kind }: { kind: number }) {
 
 export function ObjectCanvas({ lite, run, still, kind }: { lite: boolean; run: boolean; still: boolean; kind: number }) {
   return (
-    <Canvas dpr={lite ? [1, 1.5] : [1, 2]} gl={{ antialias: !lite, alpha: true }} camera={{ fov: 28, position: [7, 5.2, 7] }} frameloop={still ? 'demand' : run ? 'always' : 'never'} aria-hidden>
+    <Canvas dpr={[1, 1.5]} gl={{ antialias: !lite, alpha: true }} camera={{ fov: 28, position: [7, 5.2, 7] }} frameloop={still || !run ? 'demand' : 'always'} aria-hidden>
       <ambientLight intensity={1.1} />
       <directionalLight position={[-5, 9, 4]} intensity={2.2} />
+      <AdaptiveDpr />
       <Objects kind={kind} />
     </Canvas>
   );

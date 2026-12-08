@@ -82,6 +82,14 @@ export default function Site() {
   const [terrEl, setTerrEl] = useState<HTMLElement | null>(null);
   const [telem, setTelem] = useState<HTMLElement | null>(null);
   const [playing, setPlaying] = useState(false);
+  const [terrLive, setTerrLive] = useState(false);
+  const terrIn = useRef(false);
+  // 3D teren se izrisuje samo med predvajanjem; potem miruje in ne obremenjuje računalnika
+  useEffect(() => {
+    if (playing) { setTerrLive(true); return; }
+    const id = setTimeout(() => setTerrLive(false), 700);
+    return () => clearTimeout(id);
+  }, [playing]);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const toggle = () => { const t = tlRef.current; if (!t) return; if (t.progress() === 1) { t.restart(); setPlaying(true); } else if (t.paused()) { t.play(); setPlaying(true); } else { t.pause(); setPlaying(false); } };
   const [sent, setSent] = useState(false);
@@ -129,7 +137,9 @@ export default function Site() {
     const x = gsap.quickTo(ret, 'x', { duration: 0.18, ease: 'power3' });
     const y = gsap.quickTo(ret, 'y', { duration: 0.18, ease: 'power3' });
     let mag: HTMLElement | null = null;
-    const mv = (e: PointerEvent) => {
+    let pend: PointerEvent | null = null;
+    const mv = (e: PointerEvent) => { if (!pend) requestAnimationFrame(() => { const ev = pend!; pend = null; handle(ev); }); pend = e; };
+    const handle = (e: PointerEvent) => {
       ret.style.opacity = '1';
       const t = (e.target as HTMLElement).closest?.('a,button,[data-lock]') as HTMLElement | null;
       ret.classList.toggle('lock', !!t);
@@ -203,7 +213,7 @@ export default function Site() {
         onUpdate: () => {
           terr.classList.toggle('is-night', sim.night > 0.5);
           bar.style.transform = `scaleX(${tl.progress()})`;
-          if (ScrollTrigger.isInViewport(terr, 0.5)) sceneEl.textContent = sim.night > 0.02 ? 'CAM 03 · SIMULACIJA' : 'CAM 02 · POKRITOST';
+          if (terrIn.current) sceneEl.textContent = sim.night > 0.02 ? 'CAM 03 · SIMULACIJA' : 'CAM 02 · POKRITOST';
         },
         onComplete: () => setPlaying(false),
       });
@@ -215,9 +225,10 @@ export default function Site() {
         onLeaveBack: () => { zoomTl.pause(0); sceneEl.textContent = 'CAM 01 · PREGLED'; },
       });
       ScrollTrigger.create({ trigger: terr, start: 'top bottom', end: 'bottom top', onToggle: (st) => setTerrRun(st.isActive) });
+      ScrollTrigger.create({ trigger: terr, start: 'top 50%', end: 'bottom 50%', onToggle: (st) => { terrIn.current = st.isActive; } });
       tl.fromTo('.cover', { '--r': '0%' }, { '--r': '105%', duration: 0.8, ease: 'power1.inOut' }, 0)
         .fromTo(sim, { tz: 1.35 }, { tz: 1, duration: 1.1 }, 0)
-        .to('.terr-grid', { backgroundPosition: '160px 96px', duration: 22, ease: 'none' }, 0)
+        .to('.terr-grid', { x: 160, y: 96, duration: 22, ease: 'none' }, 0)
         .fromTo('.panel-a', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.35)
         .call(() => { decode($('.panel-a h2'), { dur: 0.9 }); }, undefined, 0.4)
         .fromTo('.meter', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 0.5)
@@ -350,7 +361,7 @@ export default function Site() {
           <div className="terr-night" aria-hidden />
           <div className="terr-grid" aria-hidden />
           <div className="terr-canvas">
-            {mounted && terr3d && <Suspense fallback={null}><TerrainCanvas lite={lite} run={terrRun} still={reduced} hud={terrEl} /></Suspense>}
+            {mounted && terr3d && <Suspense fallback={null}><TerrainCanvas lite={lite} run={terrRun && terrLive} still={reduced} hud={terrEl} /></Suspense>}
             <div className="terr-hud mono" aria-hidden>
               {CAMS.map((c) => <span key={c.id} data-h="label" className="camlabel">{c.id}</span>)}
               <div data-h="box" className="trackbox"><b>OSEBA <span data-h="conf">97</span> %</b><i /><i /><i /><i /></div>

@@ -3,6 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { sim } from '@/lib/sim';
+import AdaptiveDpr from './AdaptiveDpr';
 
 const ptr = { x: 0, y: 0, live: 0 };
 
@@ -179,16 +180,17 @@ export default function HeroCanvas({ lite, run, still, telem }: { lite: boolean;
 
   return (
     <Canvas
-      dpr={lite ? [1, 1.5] : [1, 2]}
+      dpr={lite ? [1, 1.5] : [1, 1.5]}
       gl={{ antialias: !lite, alpha: true, powerPreference: 'high-performance' }}
       camera={{ fov: 35, position: [0, 0, 8], near: 0.05, far: 50 }}
-      frameloop={still ? 'demand' : run ? 'always' : 'never'}
+      frameloop={still || !run ? 'demand' : 'always'}
       aria-hidden
     >
       <ambientLight intensity={0.55} />
       <directionalLight position={[-4, 6, 6]} intensity={2.6} />
       <directionalLight position={[5, 2, -4]} intensity={1.4} color="#cfd6ff" />
       <pointLight position={[3.5, -0.5, 4]} intensity={9} color="#D90B0B" />
+      <AdaptiveDpr />
       <BulletCamera lite={lite} telem={telem} />
     </Canvas>
   );
