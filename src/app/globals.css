@@ -127,15 +127,18 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .plan-in .cone { animation: cone .55s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes cone { from { opacity: 0; transform: scale(.35); } }
 
-/* aplikacija */
-.app { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
-.app-list { display: grid; gap: 18px; }
-.app-list li { display: grid; gap: 2px; padding-left: 18px; border-left: 2px solid var(--line); }
-.app-list b { font-weight: 600; }
-.app-list span { color: var(--muted); font-size: 15.5px; }
-.app-note { margin-top: 24px; font-size: 13.5px; color: var(--muted); }
-.phone { justify-self: center; width: min(270px, 72vw); aspect-ratio: 512 / 1112; box-sizing: content-box; padding: 10px; border-radius: 46px; background: #0F1113; box-shadow: 0 30px 60px -30px rgba(15, 17, 19, .45); }
-.phone canvas { display: block; width: 100%; height: auto; border-radius: 37px; }
+/* aplikacija – manjši, umirjen razdelek */
+.app { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(44px, 6vw, 72px); max-width: 1000px; }
+.app .sec-head { margin-bottom: 22px; gap: 10px; }
+.app h2 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); }
+.app .lead { font-size: 1rem; }
+.app-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.app-list li { display: grid; gap: 2px; padding-left: 14px; border-left: 2px solid var(--line); }
+.app-list b { font-weight: 600; font-size: 15px; }
+.app-list span { color: var(--muted); font-size: 14px; line-height: 1.45; }
+.app-note { margin-top: 16px; font-size: 13px; color: var(--muted); }
+.phone { justify-self: center; width: 132px; aspect-ratio: 512 / 1112; box-sizing: content-box; padding: 6px; border-radius: 24px; background: #0F1113; box-shadow: 0 20px 40px -24px rgba(15, 17, 19, .45); }
+.phone canvas { display: block; width: 100%; height: auto; border-radius: 19px; }
 
 /* postopek */
 .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.2vw, 32px); }
@@ -206,7 +209,7 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
   .hdr-in { height: 64px; gap: 12px; justify-content: space-between; }
   .hdr-brand .m { width: 38px; }
   .hdr-brand .w { width: 118px; }
-  .hero, .app, .contact-in { grid-template-columns: minmax(0, 1fr); }
+  .hero, .contact-in { grid-template-columns: minmax(0, 1fr); }
   .svc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .calc { grid-template-columns: minmax(0, 1fr); grid-template-areas: "t" "s" "card" "btn"; grid-template-rows: none; row-gap: 14px; }
   .calc-note { display: none; }
@@ -222,6 +225,12 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
   .cov-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cov-num { font-size: 2.2rem; }
   .steps, .refs-grid, .cform-row { grid-template-columns: 1fr; }
+  .app { grid-template-columns: minmax(0, 1fr) 96px; gap: 18px; align-items: start; }
+  .app .lead { display: none; }
+  .app .sec-head { margin-bottom: 16px; }
+  .app-list { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .phone { width: 84px; padding: 5px; border-radius: 18px; margin-top: 4px; }
+  .phone canvas { border-radius: 14px; }
   .svc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .svc-grid li:last-child { grid-column: 1 / -1; }
   .svc-card { min-height: 150px; padding: 18px; gap: 20px; }
