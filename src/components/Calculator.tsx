@@ -22,22 +22,24 @@ import hala_lS from '@/app/calc-hala-l-720.webp';
 
 const src = (m: unknown): string => (typeof m === 'string' ? m : (m as { src: string }).src);
 // fotografija iz zraka za vsako vrsto in velikost objekta ter obris stavbe na njej (koordinate 1536 × 864)
-type Photo = { l: unknown; s: unknown; alt: string; rect: { x: number; y: number; w: number; h: number }; r: number };
+type Photo = { l: unknown; s: unknown; alt: string; q: Q; r: number };
+type Q = [number, number][];
+const box = (x: number, y: number, w: number, h: number): Q => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
 const PHOTOS: Photo[][] = [
   [
-    { l: hisa_sL, s: hisa_sS, alt: 'Manjša sodobna hiša z vrtom, pogled od zgoraj', rect: { x: 518, y: 250, w: 490, h: 312 }, r: 200 },
-    { l: hisa_mL, s: hisa_mS, alt: 'Sodobna družinska hiša z vrtom, pogled od zgoraj', rect: { x: 470, y: 255, w: 598, h: 275 }, r: 230 },
-    { l: hisa_lL, s: hisa_lS, alt: 'Velika sodobna vila z bazenom, pogled od zgoraj', rect: { x: 390, y: 270, w: 778, h: 305 }, r: 240 },
+    { l: hisa_sL, s: hisa_sS, alt: 'Manjša sodobna hiša z vrtom, pogled od zgoraj', q: [[578, 250], [958, 250], [1008, 562], [518, 562]], r: 200 },
+    { l: hisa_mL, s: hisa_mS, alt: 'Sodobna družinska hiša z vrtom, pogled od zgoraj', q: [[498, 252], [1036, 252], [1068, 528], [470, 528]], r: 230 },
+    { l: hisa_lL, s: hisa_lS, alt: 'Velika sodobna vila z bazenom, pogled od zgoraj', q: [[462, 272], [1105, 272], [1168, 560], [390, 560]], r: 240 },
   ],
   [
-    { l: posl_sL, s: posl_sS, alt: 'Manjši poslovni prostor s parkiriščem, pogled od zgoraj', rect: { x: 510, y: 128, w: 514, h: 360 }, r: 210 },
-    { l: posl_mL, s: posl_mS, alt: 'Poslovni prostor s parkiriščem, pogled od zgoraj', rect: { x: 490, y: 198, w: 558, h: 312 }, r: 240 },
-    { l: posl_lL, s: posl_lS, alt: 'Velika poslovna stavba s parkiriščem, pogled od zgoraj', rect: { x: 232, y: 150, w: 1072, h: 448 }, r: 230 },
+    { l: posl_sL, s: posl_sS, alt: 'Manjši poslovni prostor s parkiriščem, pogled od zgoraj', q: [[555, 126], [985, 126], [1024, 488], [510, 488]], r: 210 },
+    { l: posl_mL, s: posl_mS, alt: 'Poslovni prostor s parkiriščem, pogled od zgoraj', q: [[522, 198], [1015, 198], [1047, 512], [490, 512]], r: 240 },
+    { l: posl_lL, s: posl_lS, alt: 'Velika poslovna stavba s parkiriščem, pogled od zgoraj', q: [[345, 152], [1195, 152], [1302, 596], [236, 596]], r: 230 },
   ],
   [
-    { l: hala_sL, s: hala_sS, alt: 'Manjša delavnica oziroma hala, pogled od zgoraj', rect: { x: 512, y: 205, w: 530, h: 330 }, r: 220 },
-    { l: hala_mL, s: hala_mS, alt: 'Srednje velika industrijska hala, pogled od zgoraj', rect: { x: 236, y: 120, w: 1074, h: 530 }, r: 230 },
-    { l: hala_lL, s: hala_lS, alt: 'Velika industrijska hala z dvoriščem, pogled od zgoraj', rect: { x: 200, y: 160, w: 1142, h: 385 }, r: 250 },
+    { l: hala_sL, s: hala_sS, alt: 'Manjša delavnica oziroma hala, pogled od zgoraj', q: [[578, 206], [976, 206], [1040, 535], [512, 535]], r: 220 },
+    { l: hala_mL, s: hala_mS, alt: 'Srednje velika industrijska hala, pogled od zgoraj', q: [[345, 122], [1195, 122], [1310, 642], [238, 642]], r: 230 },
+    { l: hala_lL, s: hala_lS, alt: 'Velika industrijska hala z dvoriščem, pogled od zgoraj', q: [[298, 160], [1250, 160], [1342, 542], [205, 542]], r: 250 },
   ],
 ];
 
@@ -46,23 +48,48 @@ const SIZES = [['do 120 m²', '120–250 m²', 'nad 250 m²'], ['do 80 m²', '80
 const COUNT = [[3, 4, 6], [3, 5, 7], [4, 8, 12]];
 const kam = (n: number) => (n === 1 ? 'kamera' : n === 2 ? 'kameri' : n <= 4 ? 'kamere' : 'kamer');
 
-const sector = (x: number, y: number, dir: number, fov: number, r: number) => {
+// doseg kamere skrajšamo, da stožec ne izstopi iz fotografije
+const fit = (x: number, y: number, dir: number, fov: number, r: number) => {
+  let m = r;
+  for (const o of [-fov / 2, 0, fov / 2]) {
+    const a = ((dir + o) * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a), E = 10;
+    if (c > 1e-6) m = Math.min(m, (1536 - E - x) / c);
+    if (c < -1e-6) m = Math.min(m, (E - x) / c);
+    if (s > 1e-6) m = Math.min(m, (864 - E - y) / s);
+    if (s < -1e-6) m = Math.min(m, (E - y) / s);
+  }
+  return Math.max(60, m);
+};
+const sector = (x: number, y: number, dir: number, fov: number, r0: number) => {
+  const r = fit(x, y, dir, fov, r0);
   const a = ((dir - fov / 2) * Math.PI) / 180, b = ((dir + fov / 2) * Math.PI) / 180;
   return `M${x} ${y} L${(x + Math.cos(a) * r).toFixed(1)} ${(y + Math.sin(a) * r).toFixed(1)} A${r} ${r} 0 0 1 ${(x + Math.cos(b) * r).toFixed(1)} ${(y + Math.sin(b) * r).toFixed(1)} Z`;
 };
-/** Kamere enakomerno razporedi po obodu stavbe; na vogalih gledajo diagonalno navzven. */
-function layout(R: { x: number; y: number; w: number; h: number }, n: number) {
-  const { x: x0, y: y0, w, h } = R, P = 2 * (w + h), out: [number, number, number][] = [];
-  for (let i = 0; i < n; i++) {
-    let s = (i / n) * P;
-    if (s < 1) out.push([x0, y0, 225]);
-    else if (s < w) out.push([x0 + s, y0, 270]);
-    else if ((s -= w) < 1) out.push([x0 + w, y0, 315]);
-    else if (s < h) out.push([x0 + w, y0 + s, 0]);
-    else if ((s -= h) < 1) out.push([x0 + w, y0 + h, 45]);
-    else if (s < w) out.push([x0 + w - s, y0 + h, 90]);
-    else if ((s -= w) < 1) out.push([x0, y0 + h, 135]);
-    else out.push([x0, y0 + h - s, 180]);
+// kamere enakomerno po obodu stavbe; na vogalih gledajo diagonalno navzven, na stranicah pravokotno navzven
+function layout(q: Q, n: number) {
+  const k = q.length;
+  const cx = q.reduce((a, p) => a + p[0], 0) / k, cy = q.reduce((a, p) => a + p[1], 0) / k;
+  const norm = (i: number) => {
+    const [ax, ay] = q[i], [bx, by] = q[(i + 1) % k];
+    let nx = by - ay, ny = -(bx - ax);
+    const l = Math.hypot(nx, ny);
+    nx /= l; ny /= l;
+    if (nx * ((ax + bx) / 2 - cx) + ny * ((ay + by) / 2 - cy) < 0) { nx = -nx; ny = -ny; }
+    return [nx, ny];
+  };
+  const len = q.map((p, i) => Math.hypot(q[(i + 1) % k][0] - p[0], q[(i + 1) % k][1] - p[1]));
+  const P = len.reduce((a, b) => a + b, 0);
+  const deg = (x: number, y: number) => (Math.atan2(y, x) * 180) / Math.PI;
+  const out: [number, number, number][] = [];
+  for (let j = 0; j < n; j++) {
+    let s = (j / n) * P, i = 0;
+    while (s >= len[i]) { s -= len[i]; i++; }
+    const [ax, ay] = q[i], [bx, by] = q[(i + 1) % k], t = s / len[i];
+    const [nx, ny] = norm(i);
+    if (s < 1) {
+      const [px, py] = norm((i + k - 1) % k);
+      out.push([ax, ay, deg(nx + px, ny + py)]);
+    } else out.push([ax + (bx - ax) * t, ay + (by - ay) * t, deg(nx, ny)]);
   }
   return out;
 }
@@ -73,7 +100,7 @@ export default function Calculator({ reduced }: { reduced: boolean }) {
   const n = COUNT[type][size];
   const shown = useCount(n, reduced, 500);
   const ph = PHOTOS[type][size];
-  const cams = layout(ph.rect, n);
+  const cams = layout(ph.q, n);
 
   const request = () => {
     const f = document.querySelector<HTMLFormElement>('.cform');
