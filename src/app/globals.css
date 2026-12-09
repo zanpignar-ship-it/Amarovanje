@@ -227,7 +227,9 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .hdr .btn-sm { padding: 0 14px; font-size: 14px; }
-  .hdr-brand .w { display: none; }
+  .hdr-brand { gap: 8px; }
+  .hdr-brand .m { width: 34px; }
+  .hdr-brand .w { width: 108px; }
   .cov-stage { aspect-ratio: 4 / 3; }
   .cov-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cov-num { font-size: 2.2rem; }
