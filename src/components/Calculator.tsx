@@ -48,33 +48,30 @@ export default function Calculator({ reduced }: { reduced: boolean }) {
   };
 
   return (
-    <section id="kalkulator" className="sec">
+    <section id="kalkulator" className="sec calc-sec">
       <div className="sec-head">
         <h2>Koliko kamer potrebujete?</h2>
-        <p className="lead">Izberite vrsto in velikost objekta. Dobite okvirno postavitev, natančno jo določimo na brezplačnem ogledu.</p>
+        <p className="lead">Izberite vrsto in velikost objekta.</p>
       </div>
       <div className="calc">
-        <div className="calc-side">
-          <div className="opt-g">
-            <span id="calc-t">Vrsta objekta</span>
-            <div className="opt" role="group" aria-labelledby="calc-t">
-              {TYPES.map((t, i) => <button key={t} type="button" aria-pressed={type === i} onClick={() => setType(i)}>{t}</button>)}
-            </div>
-          </div>
-          <div className="opt-g">
-            <span id="calc-s">Velikost</span>
-            <div className="opt" role="group" aria-labelledby="calc-s">
-              {SIZES[type].map((t, i) => <button key={t} type="button" aria-pressed={size === i} onClick={() => setSize(i)}>{t}</button>)}
-            </div>
-          </div>
-          <div className="calc-res">
-            <div className="calc-num" aria-live="polite"><strong>{Math.round(shown)}</strong><span>{kam(n)}, okvirno</span></div>
-            <p>Priporočilo vključuje snemalnik in ogled na telefonu. Število se lahko spremeni glede na razpored prostorov in vaše želje.</p>
-            <button type="button" className="btn" onClick={request}>Pošlji povpraševanje</button>
+        <div className="seg-g calc-t">
+          <span id="calc-t">Vrsta objekta</span>
+          <div className="seg" role="group" aria-labelledby="calc-t">
+            {TYPES.map((t, i) => <button key={t} type="button" aria-pressed={type === i} onClick={() => setType(i)}>{t}</button>)}
           </div>
         </div>
-        <div className="calc-plan">
-          <svg viewBox="0 0 400 260" role="img" aria-label={`Okvirna postavitev: ${n} ${kam(n)}`}>
+        <div className="seg-g calc-s">
+          <span id="calc-s">Velikost</span>
+          <div className="seg" role="group" aria-labelledby="calc-s">
+            {SIZES[type].map((t, i) => <button key={t} type="button" aria-pressed={size === i} onClick={() => setSize(i)}>{t}</button>)}
+          </div>
+        </div>
+        <p className="calc-note">Priporočilo vključuje snemalnik in ogled na telefonu. Število se lahko spremeni glede na razpored prostorov in vaše želje.</p>
+        <button type="button" className="btn calc-btn" onClick={request}>Pošlji povpraševanje</button>
+
+        <div className="calc-card">
+          <div className="calc-num" aria-live="polite"><strong>{Math.round(shown)}</strong><span>{kam(n)}, okvirno</span></div>
+          <svg viewBox={`0 ${Math.round(y0 - 58)} 400 ${Math.round(h + 116)}`} role="img" aria-label={`Okvirna postavitev: ${n} ${kam(n)}`}>
             <g key={type + '-' + size} className={reduced ? '' : 'plan-in'}>
               {cams.map(([x, y, d], i) => (
                 <path key={'k' + i} className="cone" d={sector(x, y, d, 92, 50)} style={{ transformOrigin: `${x}px ${y}px`, animationDelay: `${i * 50}ms` }} />
@@ -86,6 +83,7 @@ export default function Calculator({ reduced }: { reduced: boolean }) {
               ))}
             </g>
           </svg>
+          <p className="calc-cap">Natančno postavitev določimo na brezplačnem ogledu.</p>
         </div>
       </div>
     </section>

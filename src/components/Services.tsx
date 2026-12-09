@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '@/lib/services';
 import ServiceDetail from './ServiceDetail';
+import ServiceIcon from './ServiceIcon';
 
 export default function Services() {
   const [detail, setDetail] = useState<string | null>(null);
@@ -36,18 +37,18 @@ export default function Services() {
   };
 
   return (
-    <section id="storitve" className="sec svc">
+    <section id="storitve" className="sec">
       <div className="sec-head">
         <h2>Od svetovanja do vzdrževanja.</h2>
-        <p className="lead">Sistem pripravimo od prvega ogleda do predaje, po želji pa ga tudi redno pregledujemo.</p>
+        <p className="lead">Izberite storitev za podroben opis.</p>
       </div>
-      <ul className="svc-list">
+      <ul className="svc-grid">
         {SERVICES.map((s) => (
           <li key={s.slug}>
-            <button type="button" className="svc-item" onClick={() => open(s.slug)} aria-haspopup="dialog">
+            <button type="button" className="svc-card" onClick={() => open(s.slug)} aria-haspopup="dialog">
+              <ServiceIcon slug={s.slug} className="svc-ic" />
+              <span className="svc-plus" aria-hidden />
               <h3>{s.name}</h3>
-              <p>{s.short}</p>
-              <span className="svc-more">Preberite več</span>
             </button>
           </li>
         ))}
