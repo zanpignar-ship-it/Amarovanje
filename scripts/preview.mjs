@@ -7,7 +7,7 @@ const r = await build({
   entryPoints: ['scripts/preview-entry.tsx'], bundle: true, minify: true, write: false, outdir: 'out-preview',
   format: 'iife', jsx: 'automatic', target: 'es2020', tsconfig: 'tsconfig.json',
   define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_PREVIEW': '"1"' },
-  loader: { '.png': 'dataurl', '.woff2': 'dataurl' },
+  loader: { '.png': 'dataurl', '.webp': 'dataurl', '.woff2': 'dataurl' },
   plugins: [{ name: 'fonts', setup(b) { b.onLoad({ filter: /\.woff2$/ }, (a) => (keep.test(a.path) ? null : { contents: '', loader: 'dataurl' })); } }],
 });
 const js = r.outputFiles.find((f) => f.path.endsWith('.js')).text.replace(/<\/script/g, '<\\/script');

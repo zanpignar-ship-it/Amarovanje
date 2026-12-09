@@ -66,10 +66,12 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 
 .cov { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 1px 2px rgba(15, 17, 19, .04), 0 24px 48px -28px rgba(15, 17, 19, .28); animation: fade .8s ease both .1s; }
 @keyframes fade { from { opacity: 0; } }
-.cov-stage { position: relative; aspect-ratio: 4 / 3; background: radial-gradient(120% 90% at 50% 25%, #FFFFFF 0%, #EDEFF2 100%); }
-.cov-stage canvas { display: block; }
+.cov-stage { position: relative; aspect-ratio: 16 / 9; background: var(--soft); }
+.cov-photo { position: absolute; inset: 0; overflow: hidden; }
+.cov-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cov-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .cov-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.cov-labels span { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--ink); color: #fff; font: 600 11px/22px var(--font); text-align: center; opacity: 0; transition: background-color .2s; }
+.cov-labels span { position: absolute; left: 0; top: 0; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.9); background: var(--ink); color: #fff; font: 600 11px/22px var(--font); text-align: center; opacity: 0; transition: background-color .2s; }
 .cov-labels span.hot { background: var(--red); }
 .cov-panel { padding: 20px 22px 22px; border-top: 1px solid var(--line); display: grid; gap: 16px; }
 .cov-read { display: flex; align-items: center; gap: 20px; }
@@ -221,7 +223,7 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
   body { font-size: 16px; }
   .hdr .btn-sm { padding: 0 14px; font-size: 14px; }
   .hdr-brand .w { display: none; }
-  .cov-stage { aspect-ratio: 1 / 0.92; }
+  .cov-stage { aspect-ratio: 4 / 3; }
   .cov-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cov-num { font-size: 2.2rem; }
   .steps, .refs-grid, .cform-row { grid-template-columns: 1fr; }

@@ -1,7 +1,8 @@
 'use client';
 import type React from 'react';
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { CAMS } from '@/lib/sim';
+import { useEffect, useState } from 'react';
+import { PHOTO_CAMS as CAMS } from '@/lib/photoCams';
+import CoveragePhoto from './CoveragePhoto';
 import { SERVICES } from '@/lib/services';
 import Header from './Header';
 import Services from './Services';
@@ -10,7 +11,6 @@ import PhoneMock from './PhoneMock';
 import { useCount } from './useCount';
 import wordLight from '@/app/logo-word.png';
 
-const CoverageScene = lazy(() => import('./CoverageScene'));
 const src = (m: unknown): string => (typeof m === 'string' ? m : (m as { src: string }).src);
 const MAIL = 'am1varovanje@gmail.com';
 
@@ -73,11 +73,7 @@ export default function Site() {
 
           <figure className="cov" id="pokritost">
             <div className="cov-stage">
-              {mounted && (
-                <Suspense fallback={null}>
-                  <CoverageScene on={on} hover={hover} reduced={reduced} onCoverage={setCov} />
-                </Suspense>
-              )}
+              <CoveragePhoto on={on} hover={hover} reduced={reduced} onCoverage={setCov} />
             </div>
             <figcaption className="cov-panel">
               <div className="cov-read">
@@ -87,10 +83,10 @@ export default function Site() {
                   <div className="cov-bar"><i style={{ transform: `scaleX(${covShown / 100})` }} /></div>
                 </div>
               </div>
-              <div className="cov-chips" role="group" aria-label="Kamere na primeru hiše">
+              <div className="cov-chips" role="group" aria-label="Kamere na hiši">
                 {CAMS.map((c, i) => (
                   <button
-                    key={c.id}
+                    key={c.name}
                     type="button"
                     aria-pressed={on[i]}
                     onClick={() => toggle(i)}
@@ -103,7 +99,7 @@ export default function Site() {
                   </button>
                 ))}
               </div>
-              <p className="cov-hint">Izklopite kamero in poglejte, kje nastanejo slepe pege. Rdeče površine niso pokrite.</p>
+              <p className="cov-hint">Izklopite kamero in poglejte, kje nastanejo slepe pege. Rdeče površine niso pokrite. Fotografija je ilustrativna.</p>
             </figcaption>
           </figure>
         </section>
