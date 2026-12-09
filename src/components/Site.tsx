@@ -174,7 +174,7 @@ export default function Site() {
               </div>
               <label>Objekt
                 <select name="objekt" defaultValue="Hiša">
-                  <option>Hiša</option><option>Podjetje</option><option>Lokal</option><option>Hala</option><option>Drugo</option>
+                  <option>Hiša</option><option>Podjetje</option><option>Poslovni prostor</option><option>Hala</option><option>Drugo</option>
                 </select>
               </label>
               <label>Sporočilo<textarea name="sporocilo" rows={4} placeholder="Kraj objekta, kaj želite nadzorovati …" /></label>

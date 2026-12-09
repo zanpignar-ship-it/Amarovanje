@@ -1,22 +1,47 @@
 'use client';
 import { useState } from 'react';
 import { useCount } from './useCount';
-import hisaL from '@/app/calc-hisa-1200.webp';
-import hisaS from '@/app/calc-hisa-720.webp';
-import lokalL from '@/app/calc-lokal-1200.webp';
-import lokalS from '@/app/calc-lokal-720.webp';
-import halaL from '@/app/calc-hala-1200.webp';
-import halaS from '@/app/calc-hala-720.webp';
+import hisa_sL from '@/app/calc-hisa-s-1200.webp';
+import hisa_sS from '@/app/calc-hisa-s-720.webp';
+import hisa_mL from '@/app/calc-hisa-m-1200.webp';
+import hisa_mS from '@/app/calc-hisa-m-720.webp';
+import hisa_lL from '@/app/calc-hisa-l-1200.webp';
+import hisa_lS from '@/app/calc-hisa-l-720.webp';
+import posl_sL from '@/app/calc-posl-s-1200.webp';
+import posl_sS from '@/app/calc-posl-s-720.webp';
+import posl_mL from '@/app/calc-posl-m-1200.webp';
+import posl_mS from '@/app/calc-posl-m-720.webp';
+import posl_lL from '@/app/calc-posl-l-1200.webp';
+import posl_lS from '@/app/calc-posl-l-720.webp';
+import hala_sL from '@/app/calc-hala-s-1200.webp';
+import hala_sS from '@/app/calc-hala-s-720.webp';
+import hala_mL from '@/app/calc-hala-m-1200.webp';
+import hala_mS from '@/app/calc-hala-m-720.webp';
+import hala_lL from '@/app/calc-hala-l-1200.webp';
+import hala_lS from '@/app/calc-hala-l-720.webp';
 
 const src = (m: unknown): string => (typeof m === 'string' ? m : (m as { src: string }).src);
-// fotografija iz zraka za vsako vrsto objekta in obris stavbe na njej (koordinate 1536 × 864)
-const PHOTOS = [
-  { l: hisaL, s: hisaS, alt: 'Sodobna družinska hiša z vrtom, pogled od zgoraj', rect: { x: 470, y: 255, w: 598, h: 275 }, r: 230 },
-  { l: lokalL, s: lokalS, alt: 'Poslovni lokal s parkiriščem, pogled od zgoraj', rect: { x: 490, y: 198, w: 558, h: 312 }, r: 240 },
-  { l: halaL, s: halaS, alt: 'Industrijska hala z dvoriščem, pogled od zgoraj', rect: { x: 200, y: 160, w: 1142, h: 385 }, r: 250 },
+// fotografija iz zraka za vsako vrsto in velikost objekta ter obris stavbe na njej (koordinate 1536 × 864)
+type Photo = { l: unknown; s: unknown; alt: string; rect: { x: number; y: number; w: number; h: number }; r: number };
+const PHOTOS: Photo[][] = [
+  [
+    { l: hisa_sL, s: hisa_sS, alt: 'Manjša sodobna hiša z vrtom, pogled od zgoraj', rect: { x: 518, y: 250, w: 490, h: 312 }, r: 200 },
+    { l: hisa_mL, s: hisa_mS, alt: 'Sodobna družinska hiša z vrtom, pogled od zgoraj', rect: { x: 470, y: 255, w: 598, h: 275 }, r: 230 },
+    { l: hisa_lL, s: hisa_lS, alt: 'Velika sodobna vila z bazenom, pogled od zgoraj', rect: { x: 390, y: 270, w: 778, h: 305 }, r: 240 },
+  ],
+  [
+    { l: posl_sL, s: posl_sS, alt: 'Manjši poslovni prostor s parkiriščem, pogled od zgoraj', rect: { x: 510, y: 128, w: 514, h: 360 }, r: 210 },
+    { l: posl_mL, s: posl_mS, alt: 'Poslovni prostor s parkiriščem, pogled od zgoraj', rect: { x: 490, y: 198, w: 558, h: 312 }, r: 240 },
+    { l: posl_lL, s: posl_lS, alt: 'Velika poslovna stavba s parkiriščem, pogled od zgoraj', rect: { x: 232, y: 150, w: 1072, h: 448 }, r: 230 },
+  ],
+  [
+    { l: hala_sL, s: hala_sS, alt: 'Manjša delavnica oziroma hala, pogled od zgoraj', rect: { x: 512, y: 205, w: 530, h: 330 }, r: 220 },
+    { l: hala_mL, s: hala_mS, alt: 'Srednje velika industrijska hala, pogled od zgoraj', rect: { x: 236, y: 120, w: 1074, h: 530 }, r: 230 },
+    { l: hala_lL, s: hala_lS, alt: 'Velika industrijska hala z dvoriščem, pogled od zgoraj', rect: { x: 200, y: 160, w: 1142, h: 385 }, r: 250 },
+  ],
 ];
 
-const TYPES = ['Hiša', 'Lokal', 'Hala'];
+const TYPES = ['Hiša', 'Poslovni prostor', 'Hala'];
 const SIZES = [['do 120 m²', '120–250 m²', 'nad 250 m²'], ['do 80 m²', '80–200 m²', 'nad 200 m²'], ['do 500 m²', '500–2000 m²', 'nad 2000 m²']];
 const COUNT = [[3, 4, 6], [3, 5, 7], [4, 8, 12]];
 const kam = (n: number) => (n === 1 ? 'kamera' : n === 2 ? 'kameri' : n <= 4 ? 'kamere' : 'kamer');
@@ -47,7 +72,7 @@ export default function Calculator({ reduced }: { reduced: boolean }) {
   const [size, setSize] = useState(1);
   const n = COUNT[type][size];
   const shown = useCount(n, reduced, 500);
-  const ph = PHOTOS[type];
+  const ph = PHOTOS[type][size];
   const cams = layout(ph.rect, n);
 
   const request = () => {
@@ -85,20 +110,23 @@ export default function Calculator({ reduced }: { reduced: boolean }) {
         <div className="calc-card">
           <div className="calc-num" aria-live="polite"><strong>{Math.round(shown)}</strong><span>{kam(n)}, okvirno</span></div>
           <div className="calc-photo">
-            {PHOTOS.map((p, i) => (
-              <img
-                key={i}
-                className={i === type ? 'on' : ''}
-                src={src(p.l)}
-                srcSet={`${src(p.s)} 720w, ${src(p.l)} 1200w`}
-                sizes="(max-width: 960px) 100vw, 55vw"
-                alt={i === type ? p.alt : ''}
-                aria-hidden={i !== type}
-                width={1200}
-                height={675}
-                loading="lazy"
-              />
-            ))}
+            {PHOTOS.flatMap((row, t) => row.map((p, z) => {
+              const on = t === type && z === size;
+              return (
+                <img
+                  key={t + '-' + z}
+                  className={on ? 'on' : ''}
+                  src={src(p.l)}
+                  srcSet={`${src(p.s)} 720w, ${src(p.l)} 1200w`}
+                  sizes="(max-width: 960px) 100vw, 55vw"
+                  alt={on ? p.alt : ''}
+                  aria-hidden={!on}
+                  width={1200}
+                  height={675}
+                  loading="lazy"
+                />
+              );
+            }))}
             <svg viewBox="0 0 1536 864" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Okvirna postavitev: ${n} ${kam(n)}`}>
               <g key={type + '-' + size} className={reduced ? '' : 'plan-in'}>
                 {cams.map(([x, y, d], i) => (
