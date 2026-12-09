@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/archivo/wdth-italic.css';
 import '@fontsource-variable/jetbrains-mono/index.css';
 import './globals.css';
 
@@ -11,11 +10,11 @@ export const metadata: Metadata = {
   keywords: ['videonadzor', 'alarmni sistemi', 'montaža kamer', 'varnostne kamere', 'tehnično varovanje'],
   openGraph: { title: 'AM SECURE – videonadzor in alarmni sistemi', locale: 'sl_SI', type: 'website' },
 };
-export const viewport: Viewport = { themeColor: '#0A0A0A', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#F3F4F5', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="sl" data-view="night">
+    <html lang="sl">
       <body>
         {children}
         <script
