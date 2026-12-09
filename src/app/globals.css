@@ -119,13 +119,15 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .calc-num { display: flex; align-items: baseline; gap: 10px; }
 .calc-num strong { font-weight: 700; font-stretch: 112%; font-size: clamp(2.6rem, 4vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .calc-num span { color: var(--muted); }
-.calc-card svg { width: 100%; height: auto; overflow: visible; }
-.calc-card .cone { fill: rgba(217, 11, 11, .07); stroke: rgba(217, 11, 11, .55); stroke-width: 1; }
-.calc-card .bld { fill: var(--bg); stroke: var(--ink); stroke-width: 2; }
-.calc-card .cam { fill: var(--surface); stroke: var(--ink); stroke-width: 2; }
+.calc-photo { position: relative; aspect-ratio: 16 / 9; margin: 8px 0 4px; border-radius: 12px; overflow: hidden; background: var(--soft); }
+.calc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; }
+.calc-photo img.on { opacity: 1; }
+.calc-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.calc-card .cone { fill: rgba(255, 255, 255, .2); stroke: rgba(255, 255, 255, .9); stroke-width: 2.5; }
+.calc-card .cam { fill: #fff; stroke: var(--ink); stroke-width: 3; }
 .calc-card .lens { fill: var(--red); }
+.calc-tag { position: absolute; left: 12px; bottom: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(15, 17, 19, .72); color: #fff; font-size: 13px; font-weight: 500; }
 .calc-cap { font-size: 13.5px; color: var(--muted); }
-.plan-label { font: 600 10px var(--font); fill: var(--muted); }
 .plan-in .cone { animation: cone .55s cubic-bezier(.2, .7, .2, 1) both; }
 @keyframes cone { from { opacity: 0; transform: scale(.35); } }
 
