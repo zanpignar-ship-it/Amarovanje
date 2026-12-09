@@ -176,6 +176,9 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .foot-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .foot-nav a { text-decoration: none; transition: color .2s; }
 .foot-nav a:hover { color: #fff; }
+.foot-meta { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.foot-mode { color: rgba(243, 244, 245, .4); text-decoration: none; transition: color .2s; }
+.foot-mode:hover { color: #fff; }
 
 /* daljši opis storitve (pogled čez stran in podstran) – urejeno v vrstice, brez okvirjev */
 .detail-wrap { position: fixed; inset: 0; z-index: 80; overflow-y: auto; background: var(--surface); animation: rise .35s cubic-bezier(.2, .7, .2, 1); }

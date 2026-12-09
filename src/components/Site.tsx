@@ -193,7 +193,10 @@ export default function Site() {
                 {SERVICES.map((x) => <a key={x.slug} href={`/storitve/${x.slug}`}>{x.name}</a>)}
               </nav>
             )}
-            <span>Izdelava: zgradimostran.si</span>
+            <span className="foot-meta">
+              {!process.env.NEXT_PUBLIC_PREVIEW && <a className="foot-mode" href="/takticno">Taktični prikaz</a>}
+              <span>Izdelava: zgradimostran.si</span>
+            </span>
           </footer>
         </section>
       </main>
